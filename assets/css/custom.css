@@ -1,0 +1,555 @@
+/* ============================================================
+   CUSTOM.CSS — Page-specific enhancements
+   ============================================================ */
+
+/* ============================================================
+   HERO PAGE SEARCH TABS (homepage)
+   ============================================================ */
+.hero-search-wrapper {
+    width: 100%;
+    max-width: 840px;
+}
+
+.service-tabs {
+    display: flex;
+    gap: 3px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 14px 14px 0 0;
+    padding: 6px 6px 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.service-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-btn {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-radius: 10px 10px 0 0;
+    cursor: pointer;
+    transition: all 0.28s ease;
+}
+
+.tab-btn:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.tab-btn.active {
+    background: var(--bg-card);
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: 0 -2px 0 var(--accent) inset;
+}
+
+.hero-search-box {
+    background: var(--bg-card);
+    border-radius: 0 0 14px 14px;
+    padding: 1.5rem;
+    display: grid;
+    gap: 0.8rem;
+    align-items: end;
+    border: 1px solid var(--border);
+    border-top: none;
+    /* Prevent ANY overflow on zoom */
+    box-sizing: border-box;
+    width: 100%;
+    overflow: visible;
+}
+
+.hero-search-box.cols-2 {
+    grid-template-columns: 1fr 1fr auto;
+}
+
+.hero-search-box.cols-3 {
+    grid-template-columns: 1fr 1fr 1fr auto;
+}
+
+.hero-search-box.cols-4 {
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+}
+
+/* Collapse to vertical stack when zoomed or narrow */
+@media (max-width: 900px) {
+
+    .hero-search-box.cols-2,
+    .hero-search-box.cols-3,
+    .hero-search-box.cols-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-search-box .btn {
+        width: 100%;
+    }
+}
+
+/* ============================================================
+   HOMEPAGE: TOP DESTINATIONS
+   ============================================================ */
+.destinations-section {
+    padding: 4rem 6%;
+    background: var(--primary);
+}
+
+.destinations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.2rem;
+    margin-top: 2.5rem;
+}
+
+.destination-card {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 240px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+}
+
+.destination-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+.destination-card:hover img {
+    transform: scale(1.07);
+}
+
+.dest-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.72) 0%, transparent 55%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.destination-card:hover .dest-overlay {
+    background: linear-gradient(0deg, rgba(232, 67, 148, 0.5) 0%, transparent 65%);
+}
+
+.dest-overlay h3 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.dest-overlay p {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.dest-type-chip {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    letter-spacing: 0.04em;
+}
+
+/* ============================================================
+   BOOKING PAGES: COMPACT HERO
+   ============================================================ */
+.hero.hero-compact {
+    min-height: 32vh;
+    padding: calc(70px + 2rem) 6% 2.5rem;
+    background-size: cover;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.hero.hero-compact h1 {
+    font-size: clamp(1.8rem, 3vw, 3rem);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hero.hero-compact p {
+    color: rgba(255, 255, 255, 0.78);
+    max-width: 520px;
+}
+
+/* Per-page hero backgrounds */
+.hero-hotels {
+    background-image: linear-gradient(160deg, rgba(13, 27, 42, 0.8), rgba(26, 58, 92, 0.7)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600&q=80') center/cover;
+}
+
+.hero-trains {
+    background-image: linear-gradient(160deg, rgba(13, 27, 42, 0.8), rgba(26, 58, 92, 0.7)), url('https://images.unsplash.com/photo-1540026145354-2d8bd21a3bcc?w=1600&q=80') center/cover;
+}
+
+.hero-flights {
+    background-image: linear-gradient(160deg, rgba(13, 27, 42, 0.8), rgba(26, 58, 92, 0.7)), url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80') center/cover;
+}
+
+.hero-bus {
+    background-image: linear-gradient(160deg, rgba(13, 27, 42, 0.8), rgba(26, 58, 92, 0.7)), url('https://images.unsplash.com/photo-1570125909517-53cb21c89ff2?w=1600&q=80') center/cover;
+}
+
+.hero-cabs {
+    background-image: linear-gradient(160deg, rgba(13, 27, 42, 0.8), rgba(26, 58, 92, 0.7)), url('https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?w=1600&q=80') center/cover;
+}
+
+/* ============================================================
+   SEARCH RESULTS TOOLBAR
+   ============================================================ */
+.results-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.results-count {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.results-count strong {
+    color: var(--text);
+    font-size: 1rem;
+}
+
+/* ============================================================
+   ENHANCED RECOMMENDATION SECTION
+   ============================================================ */
+.rec-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.rec-section-header h2 {
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rec-section-header h2 i {
+    color: var(--accent);
+}
+
+.recommendation-card {
+    position: relative;
+}
+
+.recommendation-card .rec-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 2;
+    background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 100px;
+}
+
+/* ============================================================
+   IMAGE LAZY LOAD
+   ============================================================ */
+.card-image[data-src] {
+    background-color: var(--secondary);
+    background-image: none !important;
+}
+
+.card-image.loaded {
+    transition: background-image 0.3s ease;
+}
+
+/* ============================================================
+   MODAL — BOOKING FORM STYLING
+   ============================================================ */
+.booking-form input[type="date"],
+.booking-form input[type="number"],
+.booking-form select {
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-subtle);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    width: 100%;
+    transition: all 0.28s ease;
+    outline: none;
+}
+
+.booking-form input:focus,
+.booking-form select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232, 67, 148, 0.12);
+}
+
+.booking-form input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+}
+
+/* ============================================================
+   DETAILS MODAL ENHANCEMENTS
+   ============================================================ */
+#detailsModal .modal-content {
+    max-width: 780px;
+}
+
+.details-amenities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 1rem 0;
+}
+
+.amenity-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 100px;
+}
+
+.amenity-chip i {
+    color: var(--accent);
+    font-size: 0.75rem;
+}
+
+/* ============================================================
+   RESULTS SUMMARY BANNER
+   ============================================================ */
+.results-summary {
+    background: rgba(59, 130, 246, 0.1);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 8px;
+    padding: 0.8rem 1.2rem;
+    margin-bottom: 1.2rem;
+    grid-column: 1 / -1;
+    font-size: 0.9rem;
+    color: #93c5fd;
+}
+
+.results-summary strong {
+    color: #bfdbfe;
+}
+
+/* ============================================================
+   PAYMENT PAGE
+   ============================================================ */
+.order-summary-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.order-summary-box .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.order-summary-box .summary-row.total {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    border-top: 1px solid var(--border-subtle);
+    padding-top: 0.7rem;
+    margin-top: 0.5rem;
+}
+
+/* ============================================================
+   ADVENTURE QUESTS SECTION
+   ============================================================ */
+.quests-section {
+    padding: 5rem 6%;
+    background: var(--primary);
+}
+
+.quests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+}
+
+.quest-card {
+    position: relative;
+    background: var(--bg-card);
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: var(--shadow);
+}
+
+.quest-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-glow);
+}
+
+.quest-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.quest-card:hover img {
+    transform: scale(1.1);
+}
+
+.quest-tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--accent);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    z-index: 2;
+    box-shadow: 0 4px 10px rgba(232, 67, 148, 0.4);
+}
+
+.quest-content {
+    padding: 1.5rem;
+}
+
+.quest-meta {
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.quest-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.8rem;
+    color: #fff;
+}
+
+.quest-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.quest-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.quest-link:hover {
+    color: var(--accent);
+    gap: 12px;
+}
+
+.review-textarea {
+    width: 100%;
+    height: 100px;
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--border-subtle);
+    background: var(--bg-input);
+    color: var(--text);
+    font-family: var(--font);
+    resize: vertical;
+}
+
+.review-textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+/* ============================================================
+   MISC
+   ============================================================ */
+.no-bookings-box {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-muted);
+}
+
+.no-bookings-box i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+    color: var(--border);
+}
+
+.admin-login-link {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Search form on booking pages vertical */
+@media (max-width: 600px) {
+
+    .hero-search-box.cols-2,
+    .hero-search-box.cols-3,
+    .hero-search-box.cols-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .hero.hero-compact {
+        align-items: center;
+        text-align: center;
+    }
+}

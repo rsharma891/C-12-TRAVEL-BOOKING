@@ -1,0 +1,13 @@
+# Protect the users upload directory
+# Prevent direct PHP execution — only serve image files
+
+<FilesMatch "\.(php|php5|phtml|cgi|pl|py|sh)$">
+    Require all denied
+</FilesMatch>
+
+# Only allow image files
+<FilesMatch "\.(jpg|jpeg|png|gif|webp)$">
+    Require all granted
+</FilesMatch>
+
+Options -Indexes

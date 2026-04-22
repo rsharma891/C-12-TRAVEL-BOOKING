@@ -1,0 +1,13 @@
+{
+  "name": "travelmate/travelmate",
+  "description": "TravelMate - Booking Management System",
+  "type": "project",
+  "require": {
+    "phpmailer/phpmailer": "^6.9"
+  },
+  "autoload": {
+    "psr-4": {
+      "TravelMate\\": "src/"
+    }
+  }
+}

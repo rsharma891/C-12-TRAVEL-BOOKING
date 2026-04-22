@@ -1,0 +1,527 @@
+/* ============================================================
+   ENHANCED GLOBAL STYLING
+   ============================================================ */
+
+/* Smooth transitions for all interactive elements */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Enhanced hero sections */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(232, 67, 148, 0.15), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(102, 126, 234, 0.1), transparent);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(30px); }
+}
+
+/* Enhanced cards with better shadows and hover effects */
+.result-card,
+.card,
+.booking-card,
+.feature-item {
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card::before,
+.card::before,
+.booking-card::before,
+.feature-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+    pointer-events: none;
+}
+
+.result-card:hover::before,
+.card:hover::before,
+.booking-card:hover::before,
+.feature-item:hover::before {
+    left: 100%;
+}
+
+/* Enhanced buttons with ripple effect */
+.btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.btn:active::after {
+    animation: ripple 0.6s ease-out;
+}
+
+@keyframes ripple {
+    to {
+        width: 300px;
+        height: 300px;
+        opacity: 0;
+    }
+}
+
+/* Enhanced search cards */
+.search-card {
+    position: relative;
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(27, 45, 66, 0.7) 100%);
+    border: 1px solid rgba(232, 67, 148, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.search-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(232, 67, 148, 0.05), transparent 50%);
+    pointer-events: none;
+    border-radius: var(--radius-lg);
+}
+
+/* Enhanced form inputs */
+.form-group input:focus,
+.form-group select:focus {
+    transform: translateY(-2px);
+    box-shadow: 0 0 0 3px rgba(232, 67, 148, 0.15), 0 8px 16px rgba(232, 67, 148, 0.1);
+}
+
+/* Enhanced section headers */
+.section-header {
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.section-header h2 {
+    background: linear-gradient(135deg, var(--text) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Enhanced destination cards */
+.destination-card {
+    position: relative;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.destination-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(232, 67, 148, 0.3);
+}
+
+/* Enhanced quest cards */
+.quest-card {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quest-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(232, 67, 148, 0.1), rgba(255, 107, 53, 0.05));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.quest-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(232, 67, 148, 0.3);
+}
+
+.quest-card:hover::before {
+    opacity: 1;
+}
+
+/* Enhanced hero quest cards */
+.hq-card {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.hq-card:hover {
+    box-shadow: 0 12px 32px rgba(232, 67, 148, 0.2);
+}
+
+/* Enhanced status badges */
+.status-badge {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.status-badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* Enhanced pagination */
+.pag-btn {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pag-btn:hover {
+    box-shadow: 0 8px 20px rgba(232, 67, 148, 0.3);
+}
+
+/* Enhanced footer */
+footer {
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+/* Enhanced loading spinner */
+.loading-spinner {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* Enhanced toast notifications */
+.toast {
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* Enhanced modal */
+.modal-content {
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* Enhanced auth boxes */
+.auth-box {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(232, 67, 148, 0.2);
+}
+
+/* Smooth page transitions */
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    animation: pageIn 0.5s ease-out;
+}
+
+/* Enhanced text selections */
+::selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+::-moz-selection {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* Enhanced scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-hover);
+}
+
+/* Enhanced focus states */
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Enhanced link hover effects */
+a {
+    position: relative;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    transition: width 0.3s ease;
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+/* Disable underline for buttons and special links */
+.btn::after,
+.logo::after,
+.nav-links a::after,
+.auth-footer a::after {
+    display: none;
+}
+
+/* Enhanced backdrop blur */
+.glass,
+.modal,
+header {
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+/* Smooth color transitions */
+.accent {
+    background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Enhanced animations for list items */
+.train-row,
+.bus-row,
+.flight-row,
+.cab-row,
+.hotel-row {
+    animation: slideInLeft 0.4s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Stagger animation delays */
+.train-row:nth-child(1) { animation-delay: 0.05s; }
+.train-row:nth-child(2) { animation-delay: 0.1s; }
+.train-row:nth-child(3) { animation-delay: 0.15s; }
+.train-row:nth-child(4) { animation-delay: 0.2s; }
+.train-row:nth-child(5) { animation-delay: 0.25s; }
+.train-row:nth-child(6) { animation-delay: 0.3s; }
+.train-row:nth-child(7) { animation-delay: 0.35s; }
+.train-row:nth-child(8) { animation-delay: 0.4s; }
+
+/* Enhanced grid animations */
+.results-grid,
+.cards-container,
+.destinations-grid,
+.quests-grid,
+.features-grid {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Smooth transitions for all elements */
+body * {
+    transition: all 0.3s ease;
+}
+
+/* Disable transitions for animations */
+body *[class*="animation"],
+body *[class*="animate"] {
+    transition: none;
+}
+
+/* Enhanced hover states for interactive elements */
+button:not(.btn),
+input[type="button"],
+input[type="submit"] {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:not(.btn):hover,
+input[type="button"]:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced text shadows for better readability */
+h1, h2, h3, h4, h5 {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Smooth transitions for visibility changes */
+.hidden {
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* Enhanced gradient backgrounds */
+.hero,
+.search-section,
+.results-section {
+    background-attachment: fixed;
+}
+
+/* Smooth color transitions for status indicators */
+.status-confirmed,
+.status-pending,
+.status-cancelled {
+    transition: all 0.3s ease;
+}
+
+/* Enhanced card borders */
+.result-card,
+.card,
+.booking-card,
+.feature-item,
+.search-card {
+    border: 1px solid rgba(232, 67, 148, 0.1);
+    transition: border-color 0.3s ease;
+}
+
+.result-card:hover,
+.card:hover,
+.booking-card:hover,
+.feature-item:hover,
+.search-card:hover {
+    border-color: rgba(232, 67, 148, 0.3);
+}
+
+/* Enhanced input focus states */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(232, 67, 148, 0.1);
+}
+
+/* Smooth transitions for all form elements */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    transition: all 0.3s ease;
+}
+
+/* Enhanced visibility for important elements */
+.accent,
+.text-accent,
+.btn-accent {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Smooth animations for page load */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced responsive design */
+@media (max-width: 768px) {
+    .hero::before,
+    .hero::after {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .destination-card:hover {
+        transform: translateY(-8px) scale(1.01);
+    }
+    
+    .quest-card:hover {
+        transform: translateY(-4px);
+    }
+}
+
+/* Smooth transitions for mobile menu */
+@media (max-width: 1024px) {
+    header {
+        transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+}
